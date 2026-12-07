@@ -56,9 +56,8 @@ Validation reports the error and highlights the problem area, so you fix the cau
 An online tool makes you copy JSON into a form. This json formatter plugin for chrome reads the data where it already is, in the tab. Nothing is pasted, nothing is uploaded. It also handles local files the same way.
 
 <p align="center">
-  <img src="screenshots/chrome-plugins-json-formatter-raw-view.png" alt="Raw versus formatted JSON view, chrome plugins json formatter">
+  <img src="chrome-plugins-json-formatter-raw-view.png" alt="Raw versus formatted JSON view, chrome plugins json formatter">
 </p>
-<!-- СКРИН: переключатель Raw/Formatted в действии: тот же ответ в исходном виде одной строкой и рядом в виде дерева -->
 
 ## Privacy
 
