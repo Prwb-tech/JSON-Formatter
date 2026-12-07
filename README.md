@@ -7,9 +7,8 @@ JSON Formatter is a Chrome extension that formats JSON responses into a collapsi
 > **📦 Install JSON Formatter — Viewer & Beautifier from Chrome Web Store** — free, one click, no sign-up: https://chromewebstore.google.com/detail/hgikfibmopfjfmpccocjjkiakjgbpjio
 
 <p align="center">
-  <img src="screenshots/json-formatter-formatted-tree.png" alt="JSON Formatter extension formatting a minified API response in Chrome">
+  <img src="json-formatter-formatted-tree.png" alt="JSON Formatter extension formatting a minified API response in Chrome">
 </p>
-<!-- СКРИН: API-эндпоинт или сайт, отдающий JSON одной строкой, который расширение автоматически развернуло в дерево; в кадре виден адрес страницы -->
 
 ## What it does
 
