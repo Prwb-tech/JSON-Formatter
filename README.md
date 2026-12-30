@@ -8,14 +8,31 @@ You open an endpoint and get a wall of braces. JSON Formatter folds it into a tr
 
 **[Add JSON Formatter to Chrome](https://chromewebstore.google.com/detail/hgikfibmopfjfmpccocjjkiakjgbpjio)**
 
-<!-- КАРТИНКА 1 (готова): json-before-after.png, "до и после". Лучше заменить на настоящую: слева сырой ответ, справа тот же ответ деревом. Тогда убрать строку Illustration. -->
+<!-- КАРТИНКА 1: json-before-after.png, "до и после" (иллюстрация). -->
 <p align="center">
   <img src="json-before-after.png" alt="JSON beautifier before and after: one raw line becomes a tree">
 </p>
 
-<sub>Illustration of the idea. Real screenshots are below.</sub>
+<sub>Images marked "Illustration" are drawings, not screenshots.</sub>
 
 [What you get](#what-you-get) · [See it work](#see-it-work) · [Privacy](#your-data-stays-with-you) · [FAQ](#faq)
+
+## Why one more formatter
+
+APIs and scripts often return JSON as a single line. It is valid and a machine reads it without trouble. You are the one scrolling sideways, counting braces and trying to work out which `id` belongs to which object.
+
+The usual fix is to copy the response, open another tab and paste it into a form. That is fine once. During a debugging session it becomes a loop, and the text you paste may hold emails or tokens you would rather keep on your machine.
+
+This extension formats the response in the tab you already have open.
+
+## How it works
+
+1. Install the extension from the Chrome Web Store.
+2. Open any URL that returns JSON, or a local `.json` file.
+3. Read the tree. There is nothing to configure first.
+
+> [!IMPORTANT]
+> For local files, Chrome asks you to turn on **Allow access to file URLs** on the extension's details page.
 
 ## Broken JSON? Check these four first
 
@@ -46,16 +63,11 @@ That covers one file. Now think about the endpoint you open twenty times a day.
 
 A teammate sent a sample payload as a file? Open the local `.json` in Chrome and you get the same tools.
 
-<!-- КАРТИНКА 2 (НУЖНА): json-search-copy-path.png. Открытый поиск, подсвеченное найденное поле и скопированный путь вроде user.roles[0]. -->
-<p align="center">
-  <img src="json-search-copy-path.png" alt="JSON viewer search with a highlighted key and copied path">
-</p>
-
 ## See it work
 
 A sample API response, parsed:
 
-<!-- КАРТИНКА 3 (готова): chrome-plugins-json-formatter-raw-view.png, дерево в режиме Parsed. -->
+<!-- КАРТИНКА 2: chrome-plugins-json-formatter-raw-view.png, настоящий скрин в общем стиле. -->
 <p align="center">
   <img src="chrome-plugins-json-formatter-raw-view.png" alt="JSON viewer tree with Parsed and Raw toggle, chrome plugins json formatter">
 </p>
@@ -66,17 +78,12 @@ Expand, Collapse, Search and Copy sit in the toolbar.
 
 You see where it fails, and the raw response is still one toggle away.
 
-<!-- КАРТИНКА 4 (НУЖНА, самая важная из новых): json-error-highlight.png. Ответ с лишней запятой и подсвеченная ошибка. -->
+<!-- КАРТИНКА 3: json-error-highlight.png, ошибка (иллюстрация, заменить скрином). -->
 <p align="center">
   <img src="json-error-highlight.png" alt="JSON Formatter highlighting a trailing comma error">
 </p>
 
 ### Make it match how you read
-
-<!-- КАРТИНКА 5 (готова): json-formatter-formatted-tree.png, панель настроек. -->
-<p align="center">
-  <img src="json-formatter-formatted-tree.png" alt="JSON Formatter settings: theme, indent, depth and excluded domains">
-</p>
 
 Pick a light, dark or auto theme. Set the indent, the default depth and the path style (`a.b[0]` or `["a"]["b"][0]`). If a site should stay untouched, add its domain to the excluded list.
 
@@ -91,6 +98,16 @@ Pick a light, dark or auto theme. Set the indent, the default depth and the path
 
 </details>
 
+## A day with it
+
+**Checking an endpoint.** You changed a handler and want to see the response. Open the URL, fold what you don't care about and look at the one object you touched.
+
+**Reviewing a config before a deploy.** Open the file, search for the key and confirm the value. Copy its path into your review comment so nobody has to hunt for it.
+
+**Walking through a large export.** Scrolling stops working after a few screens. Search and collapsed arrays let you learn the shape of the data before you load it anywhere else.
+
+**Sharing a payload with QA.** A backend engineer and a QA engineer can both read the same response, and the only thing to install is the extension.
+
 ## Who it's for
 
 Developers, QA engineers, API testers and data analysts. You might be checking an endpoint without opening devtools or reviewing a config before a deploy.
@@ -104,17 +121,45 @@ Formatting happens on your machine. The content of pages and files you open is n
 
 ## FAQ
 
-<details>
+<details open>
 <summary><b>Is my data sent anywhere?</b></summary>
 
-No. JSON is formatted in the browser, and it works without a network connection.
+No. JSON is formatted in your browser. The content of your pages and files is not collected or sent to external servers, and formatting works without a network connection.
+
+</details>
+
+<details>
+<summary><b>Is it free? Do I need an account?</b></summary>
+
+It is free and there is nothing to sign up for.
 
 </details>
 
 <details>
 <summary><b>What happens if the JSON is broken?</b></summary>
 
-The extension reports the error and highlights the problem area. The raw response stays available through the toggle.
+The extension reports the error and highlights the problem area. A trailing comma or a missing bracket is enough to break a payload. The raw response stays available through the toggle.
+
+</details>
+
+<details>
+<summary><b>Does it work with files on my computer?</b></summary>
+
+Yes. Open a `.json` file in Chrome and you get the same tree, search and copy-path tools. Turn on **Allow access to file URLs** first.
+
+</details>
+
+<details>
+<summary><b>Will it change pages that are not JSON?</b></summary>
+
+No, they stay as they were. You can also add a domain to the excluded list in settings if you want JSON from that site left alone.
+
+</details>
+
+<details>
+<summary><b>Can I edit JSON or send it back to the server?</b></summary>
+
+No. It is a reader. For editing, use an IDE plugin or a desktop editor.
 
 </details>
 
